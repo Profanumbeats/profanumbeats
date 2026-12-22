@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProfanumBeats — Jarosław Strąk | Portfolio & Reel</title>
+  <style>
+    :root {
+      --bg: #0d0e11;
+      --surface: #15171c;
+      --border: #262932;
+      --text: #f2f3f5;
+      --muted: #9ba1b0;
+      --accent: #e8b04b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nawigacja */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(13, 14, 17, 0.9);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      font-size: 1.1rem;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* Sekcja główna */
+    .hero {
+      padding: 72px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 650px;
+      font-size: 1.05rem;
+      margin-bottom: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: 0.2s;
+    }
+
+    .btn:hover { border-color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    /* Sekcje */
+    section {
+      padding: 56px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type { border-bottom: none; }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    /* Wideo 16:9 */
+    .video-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Siatka audio */
+    .audio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    /* Galeria grafik */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .gallery figure {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery figcaption {
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Stopka */
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">Profanum<span>Beats</span></div>
+      <nav class="nav-links">
+        <a href="#reel">Reel</a>
+        <a href="#muzyka">Muzyka</a>
+        <a href="#grafiki">Grafiki</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Sekcja powitalna -->
+    <section class="hero">
+      <h1>Jarosław Strąk<br />Audio, Wideo &amp; Wizualizacje</h1>
+      <p>
+        Produkcja muzyczna, miks, mastering, montaż wideo (DaVinci Resolve) oraz wizualizacje 3D.
+        Poniżej wybrane realizacje, reel oraz grafiki.
+      </p>
+      <div class="buttons">
+        <a href="#reel" class="btn btn-primary">Zobacz Reel</a>
+        <a href="https://youtube.com/@profanumbeats" target="_blank" class="btn">YouTube</a>
+        <a href="https://instagram.com/profanumbeats" target="_blank" class="btn">Instagram</a>
+      </div>
+    </section>
+
+    <!-- Wideo / Showreel -->
+    <section id="reel">
+      <h2>Showreel / Wideo</h2>
+      <div class="video-wrap">
+        <!-- Podmień ID_FILMU na prawdziwe ID z linku YouTube (np. po ?v=) -->
+        <iframe
+          src="https://www.youtube.com/embed/ID_FILMU"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </section>
+
+    <!-- Utwory / Audio -->
+    <section id="muzyka">
+      <h2>Wybrane utwory i remiksy</h2>
+      <div class="audio-grid">
+        <div class="card">
+          <h3>Karolina Charko — Most (ProfanumBeats Remix)</h3>
+          <p>Oficjalny remiks dla projektu Ogrody Śródmieście / Nana Music.</p>
+          <!-- Tutaj możesz wkleić iframe ze SoundCloud, Bandcamp lub YouTube -->
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/ID_UTWORU_1" allowfullscreen></iframe>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Tytuł drugiego utworu</h3>
+          <p>Krótki opis (np. gatunek, rok, rola: produkcja / miks / mastering).</p>
+          <div class="video-wrap">
+            <iframe src="https://www.youtube.com/embed/ID_UTWORU_2" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeria grafik -->
+    <section id="grafiki">
+      <h2>Grafiki i wizualizacje</h2>
+      <div class="gallery">
+        <!-- Wrzuć swoje pliki JPG/WebP do folderu "images" obok index.html -->
+        <figure>
+          <img src="images/pr
